@@ -1,5 +1,9 @@
 # CampusConnect CMU
 
+**[Online admin dashboard](https://campusconnect-cmu-demo.vercel.app)** · [Online Android demo](https://github.com/Khey3m/CampusConnect/releases/tag/v0.2.0-online) · [Hosted setup](docs/ONLINE_DEMO.md)
+
+The online demo uses private, assigned test accounts. The instructions and sample passwords below apply only to local emulator mode.
+
 An independent student project for exploring a fictional campus, sharing announcements and recovering lost items. The Android app uses Kotlin and Jetpack Compose. The React dashboard and Firebase emulators run on your computer.
 
 **[Download the local demo](https://github.com/Khey3m/CampusConnect/releases/tag/v0.1.0-local)** · [Setup and demo accounts](START-HERE.md) · [Test scope and limitations](docs/LOCAL_PROGRESS.md)
