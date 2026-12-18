@@ -1,0 +1,16 @@
+# Inactive template. Use only on an approved isolated Windows runner with Node 24, Java 25, Android SDK 36 and gitleaks.
+name: Local checks
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: [self-hosted, Windows, campusconnect]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: gitleaks dir . --redact
+      - run: npm ci
+      - run: npm --prefix admin-web ci
+      - run: ./scripts/check.ps1
