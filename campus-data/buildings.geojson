@@ -1,0 +1,89 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b0",
+        "name": "Orchid Hall"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.002,
+          -0.0009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b1",
+        "name": "Cedar Library"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          -0.0009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b2",
+        "name": "Willow Center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.002,
+          -0.0009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b3",
+        "name": "Acacia House"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.002,
+          0.0009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b4",
+        "name": "Fern Pavilion"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          0.0009
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "b5",
+        "name": "Bamboo Commons"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.002,
+          0.0009
+        ]
+      }
+    }
+  ]
+}

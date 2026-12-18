@@ -1,0 +1,1 @@
+All names, codes and points were invented for this demo on December 17, 2026. Positions form a grid near zero degrees latitude and longitude. They are unrelated to CMU. The GeoJSON is the initial snapshot. Runtime markers use published buildings. Rooms and offices inherit their parent position. No remote map tiles are loaded.
