@@ -43,7 +43,7 @@ fun Places(directory:Directory) {
     Text(status,style=MaterialTheme.typography.bodySmall)
     val chosen=rows.find { it.id==selected }
     val parent=rows.find { it.id==chosen?.parent }
-    if(mapVisible) CampusMap(rows.filter { it.kind=="Building" },parent ?: chosen) { selected=it.id }
+    if(mapVisible) CampusMap(rows.filter { it.kind=="Building" },parent ?: chosen,{ selected=it.id })
     chosen?.let { p ->
         ElevatedCard(Modifier.fillMaxWidth()) {
             Column(Modifier.padding(16.dp),verticalArrangement=Arrangement.spacedBy(8.dp)) {
