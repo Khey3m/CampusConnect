@@ -11,5 +11,8 @@
     "firebase-admin": "14.7.0",
     "firebase-tools": "16.0.0",
     "prettier": "3.10.3"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
   }
 }

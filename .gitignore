@@ -19,3 +19,9 @@ artifacts/
 *.aab
 *.zip
 **/.gradle/
+
+.vercel/
+.hosted/
+.vercel
+.env*
+CampusConnect-private-logins*.txt
