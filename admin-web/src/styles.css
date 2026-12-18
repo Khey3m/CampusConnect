@@ -1,0 +1,65 @@
+@import "tailwindcss";
+body {
+  background: #f7f9f8;
+  color: #18271d;
+  font-family: system-ui;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ca9800;
+  outline-offset: 3px;
+}
+input {
+  border: 1px solid #b6ccbe;
+  border-radius: 10px;
+  padding: 12px;
+  width: 100%;
+}
+button {
+  background: #006b3c;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+button:hover {
+  background: #00472a;
+}
+nav button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: #f7f9f8;
+  color: #00472a;
+}
+nav button:hover,
+nav button[aria-current] {
+  background: #00472a;
+  color: white;
+}
+nav button span {
+  background: #f2c94c;
+  color: #18271d;
+  min-width: 26px;
+  text-align: center;
+  border-radius: 20px;
+}
+select {
+  padding: 10px;
+  border: 1px solid #b6ccbe;
+  border-radius: 10px;
+}
+label {
+  display: block;
+}
+section {
+  overflow-wrap: anywhere;
+}
