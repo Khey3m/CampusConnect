@@ -11,6 +11,10 @@ class DemoApi @Inject constructor() {
     suspend fun auth(action:String,email:String,password:String=""):JSONObject {
         require(email.endsWith("@example.invalid"))
         val body=JSONObject().put("email",email)
+        if(BuildConfig.ONLINE_DEMO){
+            require(action=="signInWithPassword")
+            return call("login","",body.put("password",password))
+        }
         when(action) {
             "sendOobCode" -> body.put("requestType","PASSWORD_RESET")
             else -> body.put("password",password).put("returnSecureToken",true)
@@ -19,10 +23,11 @@ class DemoApi @Inject constructor() {
     }
 
     suspend fun call(path:String,token:String,body:JSONObject=JSONObject()) =
-        post("8787/api/v1/$path",token,body)
+        if(BuildConfig.ONLINE_DEMO) post("gateway",token,JSONObject().put("action",path).put("body",body))
+        else post("8787/api/v1/$path",token,body)
 
     private suspend fun post(path:String,token:String,body:JSONObject)=withContext(Dispatchers.IO){
-        val connection=URL("http://127.0.0.1:$path").openConnection() as HttpURLConnection
+        val connection=URL(if(BuildConfig.ONLINE_DEMO) "https://campusconnect-cmu-demo.vercel.app/api/gateway" else "http://127.0.0.1:$path").openConnection() as HttpURLConnection
         try {
             connection.apply {
                 requestMethod="POST"

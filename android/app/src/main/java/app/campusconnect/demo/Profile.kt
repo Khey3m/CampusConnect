@@ -33,7 +33,7 @@ fun Profile(api:DemoApi,session:Session) {
         scope.launch {
             try { block() }
             catch(e:CancellationException) { throw e }
-            catch(e:Exception) { message="Request unavailable. Check the local server and demo credentials." }
+            catch(e:Exception) { message="Request unavailable. Check your connection and demo credentials." }
             finally { busy=false }
         }
     }
@@ -43,12 +43,12 @@ fun Profile(api:DemoApi,session:Session) {
         session.token=token
     }
     if(account==null) {
-        Text("Use a fictional @example.invalid address and a disposable password.")
+        Text(if(BuildConfig.ONLINE_DEMO) "Use your assigned demo login. Only fictional data is allowed." else "Use a fictional @example.invalid address and a disposable password.")
         OutlinedTextField(email,{email=it},enabled=!busy,label={Text("Demo email")},singleLine=true)
         OutlinedTextField(password,{password=it},enabled=!busy,label={Text("Demo password")},
             visualTransformation=PasswordVisualTransformation(),singleLine=true)
         Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
-            listOf("Sign in" to "signInWithPassword","Register" to "signUp").forEach { (title,action) ->
+            listOf("Sign in" to "signInWithPassword","Register" to "signUp").take(if(BuildConfig.ONLINE_DEMO) 1 else 2).forEach { (title,action) ->
                 Button({
                     runAction {
                         val token=api.auth(action,email.trim().lowercase(),password).getString("idToken")
@@ -58,7 +58,7 @@ fun Profile(api:DemoApi,session:Session) {
                 },enabled=!busy && password.length>=6) { Text(title) }
             }
         }
-        TextButton({
+        if(!BuildConfig.ONLINE_DEMO) TextButton({
             runAction {
                 runCatching { api.auth("sendOobCode",email.trim().lowercase()) }
                 message="If eligible, a reset link will appear in the local emulator console."
@@ -83,7 +83,7 @@ fun Profile(api:DemoApi,session:Session) {
             refresh()
         }},enabled=!busy && name.isNotBlank()) { Text("Save name") }
         TextButton({session.clear();email="";message="";confirm=false},enabled=!busy) { Text("Sign out") }
-        if(account.optString("role")=="STUDENT") {
+        if(!BuildConfig.ONLINE_DEMO && account.optString("role")=="STUDENT") {
             TextButton({confirm=true},enabled=!busy) { Text("Request deletion") }
             if(confirm) AlertDialog(onDismissRequest={confirm=false},title={Text("Deactivate demo account?")},
                 text={Text("This blocks access immediately and queues deletion. Sign in again first if more than five minutes have passed.")},

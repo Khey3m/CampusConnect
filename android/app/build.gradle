@@ -4,6 +4,7 @@ plugins {
     id 'com.android.application' version '9.1.0'
     id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10'
 }
+def onlineDemo = providers.gradleProperty("onlineDemo").orNull == "true"
 android {
     sourceSets.main.assets.srcDir '../../campus-data'
     namespace 'app.campusconnect.demo'
@@ -13,9 +14,14 @@ android {
         minSdk 26
         targetSdk 36
         versionCode 1
-        versionName '0.1.0-local'
+        versionName onlineDemo ? '0.2.0-online' : '0.1.0-local'
+        buildConfigField 'boolean', 'ONLINE_DEMO', onlineDemo.toString()
+        if (onlineDemo) {
+            applicationIdSuffix '.online'
+            versionCode 2
+        }
     }
-    buildFeatures { compose true }
+    buildFeatures { compose true; buildConfig true }
 }
 dependencies {
     implementation 'org.maplibre.gl:android-sdk:13.8.0'

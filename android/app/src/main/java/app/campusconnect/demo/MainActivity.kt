@@ -67,7 +67,7 @@ fun Campus(api:DemoApi,directory:Directory,theme:String, changeTheme:(String)->U
         holder.SaveableStateProvider(tab) {
         Column(Modifier.fillMaxSize().padding(insets).verticalScroll(rememberScrollState()).padding(20.dp),
             verticalArrangement=Arrangement.spacedBy(16.dp)) {
-            Text("CampusConnect    /    DEMO",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
+            Text(if(BuildConfig.ONLINE_DEMO) "CampusConnect    /    ONLINE DEMO" else "CampusConnect    /    DEMO",color=MaterialTheme.colorScheme.primary,fontWeight=FontWeight.Bold)
             Text(if(tab==0) "Welcome, " + (session.user?.optString("displayName") ?: "guest") else pages[tab],style=MaterialTheme.typography.headlineMedium,fontWeight=FontWeight.Bold)
             when(tab) {
                 0 -> {
