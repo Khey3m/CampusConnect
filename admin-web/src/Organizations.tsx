@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { request } from "./Review.tsx";
 
 type Item = Record<string, string>;
@@ -20,6 +20,7 @@ export function Organizations({ token }: { token: string }) {
       setBusy(false);
     }
   }
+  useEffect(()=>{void refresh()},[token])
   return (
     <section className="space-y-4">
       <h2 className="text-xl font-semibold">Clubs and announcements</h2>

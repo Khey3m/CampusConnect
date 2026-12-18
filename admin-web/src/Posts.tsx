@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { request } from "./Review.tsx";
 type Post = {
   id: string;
@@ -27,11 +27,12 @@ export function Posts({ token }: { token: string }) {
       setBusy(false);
     }
   }
+  useEffect(()=>{void sync()},[token])
   return (
     <section className="space-y-4">
       <h2 className="text-xl font-semibold">Lost &amp; Found</h2>
       <button disabled={busy} onClick={() => sync()}>
-        Load submissions
+        Refresh submissions
       </button>
       <p role="status">{notice}</p>
       {rows.map((p) => (

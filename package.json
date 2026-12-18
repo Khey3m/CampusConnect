@@ -5,7 +5,8 @@
     "test": "firebase emulators:exec --config local/firebase.json --only auth,firestore --project demo-campusconnect \"node local/demo.mjs && node local/test-accounts.mjs\"",
     "demo": "firebase emulators:exec --config local/firebase.json --only auth,firestore --project demo-campusconnect \"node local/server.mjs\"",
     "integration": "firebase emulators:exec --config local/firebase.json --only auth,firestore --project demo-campusconnect \"node local/test-http.mjs\"",
-    "preview": "firebase emulators:exec --config local/firebase.json --only auth,firestore --project demo-campusconnect \"node admin-web/preview.mjs\""
+    "preview": "firebase emulators:exec --config local/firebase.json --only auth,firestore --project demo-campusconnect \"node admin-web/preview.mjs\"",
+    "localhost": "node admin-web/localhost.mjs"
   },
   "devDependencies": {
     "firebase-admin": "14.7.0",

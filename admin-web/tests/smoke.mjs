@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 
 test("anonymous admin route renders only the access screen", async () => {
   const server = await createServer({
+    cacheDir: "node_modules/.vite-smoke",
     server: { middlewareMode: true, hmr: false },
     appType: "custom",
   });

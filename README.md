@@ -4,7 +4,15 @@
 
 The online demo uses private, assigned test accounts. The instructions and sample passwords below apply only to local emulator mode.
 
-An independent student project for exploring a fictional campus, sharing announcements and recovering lost items. The Android app uses Kotlin and Jetpack Compose. The React dashboard and Firebase emulators run on your computer.
+## Local preview with the CMU map
+
+From the repository root, install the web dependencies with `npm.cmd --prefix admin-web ci`, then start `npm.cmd run localhost`. Open [Student preview](http://localhost:5193/app) or [Admin](http://localhost:5193/). The admin account for this preview is `a1@example.invalid` with password `demo-only-a1`. This server uses temporary in-memory data and requires no emulator. The student web preview is separate from the native app and the hosted demo.
+
+Open **Campus map** and search **CISC**, **Library** or **COE**. Tap a building for the full name, source and directions. The map uses a bundled community snapshot by [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). See [map sources and refresh steps](campus-data/SOURCES.md) for coverage and limitations.
+
+## Original local demo
+
+An independent student project for exploring campus, sharing announcements and recovering lost items. The Android app uses Kotlin and Jetpack Compose. The React dashboard and Firebase emulators run on your computer.
 
 **[Download the local demo](https://github.com/Khey3m/CampusConnect/releases/tag/v0.1.0-local)** · [Setup and demo accounts](START-HERE.md) · [Test scope and limitations](docs/LOCAL_PROGRESS.md)
 

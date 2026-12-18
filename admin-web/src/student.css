@@ -1,0 +1,203 @@
+.student-stage {
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at top left, #cbf6e9, transparent 52%),
+    radial-gradient(ellipse at right bottom, #c7dcff, transparent 55%), #ecf3fc;
+}
+.phone {
+  max-width: 460px;
+  margin: auto;
+  min-height: 100svh;
+  background: #f6f9fc;
+  box-shadow: 0 0 70px #1b41691c;
+}
+.phone header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 21px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.phone .brand {
+  font-size: 19px;
+}
+.student-body {
+  padding: 20px 20px 115px;
+}
+.phone h1 {
+  font-size: 29px;
+  letter-spacing: -0.04em;
+}
+.greeting {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+.hero {
+  border-radius: 23px;
+  margin: 18px 0 15px;
+  min-height: 205px;
+  padding: 23px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  color: white;
+  background:
+    linear-gradient(90deg, #081a38 2%, #081a38de 32%, transparent 77%),
+    url("/campus.png") 17% center / cover;
+  box-shadow: 0 10px 22px #1329501c;
+}
+.hero h2 {
+  font-size: 30px;
+  line-height: 1.06;
+  max-width: 150px;
+  margin: 11px 0 17px;
+}
+.hero button {
+  color: #092940;
+  background: var(--mint);
+  padding: 10px 14px;
+  font-size: 13px;
+}
+.shortcuts {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(3, 1fr);
+}
+.shortcuts button,
+.story,
+.report {
+  display: flex;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+}
+.shortcuts button {
+  flex-direction: column;
+  padding: 13px 0;
+  font-size: 12px;
+}
+.phone .section-line {
+  margin: 23px 0 12px;
+}
+.student-body > .section-line:first-of-type {
+  margin-top: 0;
+}
+.student-body > .shortcuts + .section-line {
+  margin-top: 24px;
+}
+.phone .section-line button {
+  font-size: 12px;
+}
+.story,
+.report {
+  padding: 16px;
+  margin: 11px 0;
+  overflow-wrap: anywhere;
+  align-items: flex-start;
+}
+.story > div {
+  min-width: 0;
+}
+.story small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+}
+.story h3 {
+  margin: 4px 0;
+  font-size: 16px;
+}
+.story p,
+.phone .empty {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.phone .empty {
+  padding: 20px;
+}
+.story .placehint {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: #536b81;
+  margin-top: 7px;
+}
+.phone nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, 100%);
+  display: flex;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  background: white;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -4px 24px #0f203505;
+  z-index: 21;
+}
+.phone nav button {
+  color: var(--muted);
+  flex: 1;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  letter-spacing: -0.03em;
+}
+.phone nav span {
+  padding: 6px 14px;
+  border-radius: 13px;
+}
+.phone nav button[aria-current] {
+  color: var(--teal);
+}
+.phone nav button[aria-current] span {
+  background: #cefaee;
+}
+.report {
+  flex-direction: column;
+}
+.report label,
+.phone .primary {
+  width: 100%;
+}
+.segments {
+  display: flex;
+  background: #e5edf4;
+  padding: 4px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.segments button {
+  flex: 1;
+  color: #4b627a;
+  font-size: 13px;
+}
+.segments [aria-pressed="true"] {
+  background: white;
+  color: #006254;
+  box-shadow: 0 1px 6px #0a193516;
+}
+.phone .mapbox {
+  height: clamp(255px, 37svh, 400px);
+}
+@media (max-width: 365px) {
+  .student-body {
+    padding-inline: 13px;
+  }
+  .phone nav button {
+    font-size: 10px;
+  }
+  .phone .brand {
+    font-size: 17px;
+  }
+}

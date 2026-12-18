@@ -1,83 +1,145 @@
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
-import { GraduationCap, ShieldCheck } from "lucide-react";
-import { allowed, type Account } from "./access.ts";
+import {
+  ShieldCheck,
+  Eye,
+  EyeOff,
+  Mail,
+  LockKeyhole,
+  ArrowRight,
+  Smartphone,
+  LoaderCircle,
+} from "lucide-react";
+import { Brand } from "./Brand";
+import { allowed, type Account } from "./access";
+import { login, Review } from "./Review";
 import "./styles.css";
-import { login, Review } from "./Review.tsx";
 
+const online = import.meta.env.VITE_HOSTED === "1";
+const preview =
+  typeof location !== "undefined" && location.port === "5193" && !online;
 export function App() {
   const [user, setUser] = useState<Account | null>(null);
   const [token, setToken] = useState("");
   const [busy, setBusy] = useState(false);
+  const [visible, show] = useState(false);
   const [message, notify] = useState("");
+  if (allowed(user))
+    return (
+      <Review
+        token={token}
+        exit={() => {
+          setUser(null);
+          setToken("");
+          show(false);
+        }}
+      />
+    );
   return (
-    <>
-      <header className="bg-[#00472a] text-white px-6 py-5 flex items-center gap-3">
-        <GraduationCap size={32} color="#f2c94c" />
-        <strong className="text-xl">CampusConnect</strong>
-        <span className="ml-auto text-sm">
-          {import.meta.env.VITE_HOSTED === "1" ? "Online demo" : "Local demo"}
-        </span>
-      </header>
-      <main
-        className={
-          allowed(user)
-            ? "mx-auto max-w-6xl mt-5 p-4"
-            : "mx-auto max-w-lg mt-16 p-6"
-        }
-      >
-        <section className="bg-white rounded-3xl border border-[#dfeee3] shadow-sm p-8 space-y-5">
-          <ShieldCheck className="text-[#006b3c]" size={40} />
-          <h1 className="text-3xl font-bold">Administration</h1>
-          {allowed(user) ? (
-            <Review
-              token={token}
-              exit={() => {
-                setUser(null);
-                setToken("");
-              }}
-            />
-          ) : (
-            <form
-              className="space-y-4"
-              onSubmit={async (e) => {
-                e.preventDefault();
-                setBusy(true);
-                try {
-                  const session = await login(new FormData(e.currentTarget));
-                  setToken(session.token);
-                  setUser(session.user);
-                  notify("");
-                } catch {
-                  notify("Check your demo credentials and connection.");
-                } finally {
-                  setBusy(false);
-                }
-              }}
-            >
-              <p>Use a synthetic administrator account only.</p>
-              <label className="block">
-                Demo email
-                <input required type="email" name="email" autoComplete="off" />
-              </label>
-              <label className="block">
-                Demo password
-                <input
-                  required
-                  type="password"
-                  name="password"
-                  autoComplete="off"
-                />
-              </label>
-              <button disabled={busy} className="w-full">
-                Sign in
+    <main className="login-shell">
+      <aside className="poster">
+        <Brand />
+        <div className="intro">
+          <div className="eyebrow">
+            <i />
+            ADMIN PORTAL
+          </div>
+          <h1>
+            Your campus.
+            <br />
+            <em>One workspace.</em>
+          </h1>
+          <p>
+            Review student requests, share updates and manage campus life in one
+            place.
+          </p>
+        </div>
+        <img src="/campus.png" alt="" />
+      </aside>
+      <section className="access">
+        <Brand />
+        <div className="login-panel">
+          <span className="locktile">
+            <ShieldCheck size={29} />
+          </span>
+          <h2>Welcome back</h2>
+          <p>Sign in to your administrator account.</p>
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setBusy(true);
+              notify("");
+              try {
+                const s = await login(new FormData(e.currentTarget));
+                setUser(s.user);
+                setToken(s.token);
+              } catch {
+                notify(
+                  "Sign-in failed. Check your admin credentials and connection.",
+                );
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            <label htmlFor="email">Email address</label>
+            <div className="field">
+              <Mail />
+              <input
+                id="email"
+                type="email"
+                name="email"
+                required
+                autoComplete="username"
+                placeholder="admin@example.invalid"
+              />
+            </div>
+            <label htmlFor="password">Password</label>
+            <div className="field">
+              <LockKeyhole />
+              <input
+                id="password"
+                type={visible ? "text" : "password"}
+                name="password"
+                required
+                autoComplete="current-password"
+                placeholder="Enter your password"
+              />
+              <button
+                type="button"
+                className="iconbtn"
+                aria-label={visible ? "Hide password" : "Show password"}
+                onClick={() => show(!visible)}
+              >
+                {visible ? <EyeOff /> : <Eye />}
               </button>
-            </form>
+            </div>
+            {message && <p role="alert">{message}</p>}
+            <button className="primary" disabled={busy}>
+              {busy ? (
+                <>
+                  <LoaderCircle className="spin" />
+                  Signing in…
+                </>
+              ) : (
+                <>
+                  Sign in <ArrowRight size={19} />
+                </>
+              )}
+            </button>
+          </form>
+          <div className="demo-caption">
+            <i />
+            {online ? "Online" : "Local"} demo · Fictional accounts only
+          </div>
+          {preview && (
+            <a className="switch" href="/app">
+              <Smartphone size={17} /> Student preview <ArrowRight size={16} />
+            </a>
           )}
-          <p role="status">{message}</p>
-        </section>
-      </main>
-    </>
+        </div>
+      </section>
+    </main>
   );
 }
 if (typeof document !== "undefined")

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import { request } from "./Review.tsx";
 
 type Place = {
@@ -28,11 +28,12 @@ export function Directory({ token }: { token: string }) {
       setBusy(false);
     }
   }
+  useEffect(()=>{void sync()},[token])
   return (
     <section className="space-y-4">
       <h2 className="text-xl font-semibold">Directory</h2>
       <button disabled={busy} onClick={() => sync()}>
-        Load places
+        Refresh places
       </button>
       <p role="status">{notice}</p>
       {data.map((p) => (
