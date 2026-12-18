@@ -15,7 +15,9 @@ export function App() {
       <header className="bg-[#00472a] text-white px-6 py-5 flex items-center gap-3">
         <GraduationCap size={32} color="#f2c94c" />
         <strong className="text-xl">CampusConnect</strong>
-        <span className="ml-auto text-sm">Local demo</span>
+        <span className="ml-auto text-sm">
+          {import.meta.env.VITE_HOSTED === "1" ? "Online demo" : "Local demo"}
+        </span>
       </header>
       <main
         className={
@@ -47,7 +49,7 @@ export function App() {
                   setUser(session.user);
                   notify("");
                 } catch {
-                  notify("Check the demo credentials and local server.");
+                  notify("Check your demo credentials and connection.");
                 } finally {
                   setBusy(false);
                 }

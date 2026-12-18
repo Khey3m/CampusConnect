@@ -6,13 +6,14 @@ import { useEffect, useState } from "react";
 import { allowed, type Account } from "./access.ts";
 
 export async function request(path: string, token: string, body: object = {}) {
-  const response = await fetch("/api/v1/" + path, {
+  const hosted = import.meta.env.VITE_HOSTED === "1";
+  const response = await fetch(hosted ? "/api/gateway" : "/api/v1/" + path, {
     method: "POST",
     headers: {
       Authorization: "Bearer " + token,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify(hosted ? { action: path, body } : body),
   });
   if (!response.ok) throw Error("Unavailable");
   return response.json();
@@ -21,6 +22,15 @@ export async function request(path: string, token: string, body: object = {}) {
 export async function login(form: FormData) {
   const email = String(form.get("email")).trim().toLowerCase();
   if (!email.endsWith("@example.invalid")) throw Error();
+  if (import.meta.env.VITE_HOSTED === "1") {
+    const { idToken: token } = await request("login", "", {
+      email,
+      password: form.get("password"),
+    });
+    const user: Account = await request("me", token);
+    if (!allowed(user)) throw Error();
+    return { user, token };
+  }
   const result = await fetch(
     "/identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=demo",
     {
@@ -71,7 +81,10 @@ export function Review({ token, exit }: { token: string; exit: () => void }) {
     <>
       <div className="flex flex-wrap gap-3 justify-between items-center">
         <span className="text-sm">
-          Local emulators • Push off • Synthetic data
+          {import.meta.env.VITE_HOSTED === "1"
+            ? "Online demo"
+            : "Local emulators"}{" "}
+          • Push off • Synthetic data
         </span>
         <button onClick={exit}>Sign out</button>
       </div>
